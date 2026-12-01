@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Iksan, S.H — Chartist, Entrepreneur & Fund Management</title>
+  <meta name="description" content="Portfolio dan pemikiran Muhammad Iksan, S.H (Mahesa) mengenai Technical Analysis, Risk Management, Financial Governance, dan Asset Allocation.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Loading Screen (Berdasarkan contoh Loading Screen.png)
+       ========================================================================== -->
+  <div id="loading-screen" aria-label="Loading Screen">
+    <div class="loader-center">
+      <div class="loader-kanji">益山</div>
+      <div class="loader-pinyin">Yìshān</div>
+    </div>
+    <div class="loader-footer">
+      <div class="loader-meta-row">
+        <span class="loader-subtitle">Chartist - Entrepreneur - Fund Management</span>
+        <span id="loader-percent" class="loader-percent">0%</span>
+      </div>
+      <div class="loader-bar-track">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Navbar Capsule (Berdasarkan Desain CTA)
+       ========================================================================== -->
+  <header class="navbar-wrapper">
+    <nav class="navbar-capsule" aria-label="Main Navigation">
+      <a href="#hero" class="nav-brand">Iksan.</a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">ABOUT</a></li>
+        <li><a href="#framework" class="nav-link">FRAMEWORK</a></li>
+        <li><a href="#library" class="nav-link">LIBRARY</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       Main Content Container
+       ========================================================================== -->
+  <main id="main-content">
+
+    <!-- ------------------------------------------------------------------------
+         Hero Section
+         ------------------------------------------------------------------------ -->
+    <section id="hero" class="hero-section">
+      <div class="hero-container">
+        
+        <!-- Kolom Kiri: Quote & Profil -->
+        <div class="hero-left fade-elem">
+          <div class="hero-quote-wrapper">
+            <h1 class="hero-quote">
+              “TREAT<br>
+              ORTHERS THE<br>
+              WAY YOU<br>
+              WANT TO BE<br>
+              TREATED”
+            </h1>
+          </div>
+
+          <div class="hero-identity">
+            <h2 class="hero-name">Muhammad Iksan, S.H</h2>
+            <p class="hero-tag">a.k.a Mahesa</p>
+          </div>
+
+          <p class="hero-description">
+            Kemampuan dalam Technical Analysis, mengembangkan Rumus Perhitungan Risk Management dan Financial Governance menjadi lebih Mudah dipahami serta Desicions Making yang Terukur berdasarkan Risk Profile. Ketajaman Logika dan Penalaran yang saya miliki akan menjadi Fokus Utama saya untuk memberikan Pandangan yang Objective and Well measured.
+          </p>
+
+          <!-- CTA Buttons dengan Efek Glassmorphism 40% -->
+          <div class="hero-cta-group">
+            <a href="https://www.instagram.com/mahesa.app/" target="_blank" rel="noopener noreferrer" class="glass-cta-btn btn-instagram" title="Kunjungi Instagram @mahesa.app">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span>mahesa.app</span>
+            </a>
+
+            <a href="https://discord.gg/SSZqq99gZq" target="_blank" rel="noopener noreferrer" class="glass-cta-btn btn-discord" title="Gabung ke Komunitas Discord Synapse Capital">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              <span>Synapse Capital</span>
+            </a>
+
+            <a href="https://github.com/Iksanapp" target="_blank" rel="noopener noreferrer" class="glass-cta-btn btn-github" title="Lihat Profil GitHub Iksanapp">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <span>Iksanapp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Garis Vertikal Tengah antara Teks Hero dan Gambar Karakter -->
+        <div class="hero-center-divider fade-elem" aria-hidden="true"></div>
+
+        <!-- Kolom Kanan: Karakter Card dengan Gambar Karakter 2.png & Logo Bonten di Sudut Kiri -->
+        <div class="hero-right fade-elem">
+          <div class="character-card tilt-card" data-tilt-max="15">
+            <img src="Bonten.png" alt="Bonten Emblem" class="character-bonten">
+            <div class="character-img-wrap">
+              <img src="Gambar Karakter 2.png" alt="Muhammad Iksan, S.H" class="character-img">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         Funded Certificate Section (Terintegrasi dalam Hero Section)
+         ------------------------------------------------------------------------ -->
+    <section id="certificates" class="certificate-section">
+      
+      <!-- Background Vertical Animated Text Ticker -->
+      <div class="cert-ticker-bg" aria-hidden="true">
+        <div class="ticker-column" id="ticker-col-1">
+          <div class="ticker-track">
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+          </div>
+        </div>
+        <div class="ticker-column" id="ticker-col-2">
+          <div class="ticker-track">
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+          </div>
+        </div>
+        <div class="ticker-column" id="ticker-col-3">
+          <div class="ticker-track">
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+            <span class="ticker-text">FUNDED CERTIFICATE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Konten Sertifikat (Alternating Layout dengan Underline Konsisten) -->
+      <div class="certificate-content">
+        
+        <!-- Sertifikat 1: Alpha Capital Group -->
+        <div class="cert-row fade-elem">
+          <div class="cert-card-tilt">
+            <div class="cert-card-inner tilt-card" data-tilt-max="12">
+              <img src="Certified ACG Muhammad Iksan.png" alt="Sertifikat Alpha Capital Group - Muhammad Iksan" class="cert-img zoomable-img">
+            </div>
+          </div>
+          <div class="cert-info">
+            <h3 class="cert-title">Alpha Capital Group</h3>
+            <p class="cert-desc">
+              With an objective strategy and solid risk management, I successfully completed the funded account evaluation and earned profit sharing in strict compliance with the rules and parameters established by the proprietary trading firm. Earning this certificate of achievement recognizes my discipline and competence as a trader adhering to professional trading guidelines, driven by the objective approach and quantified risk management I have continuously developed.
+            </p>
+            <span class="cert-date">15 Oktober 2026</span>
+          </div>
+        </div>
+
+        <!-- Sertifikat 2: The 5% (Layout Reversed) -->
+        <div class="cert-row reverse fade-elem">
+          <div class="cert-info">
+            <h3 class="cert-title">The 5%</h3>
+            <p class="cert-desc">
+              凭借客观严谨的交易策略与卓越的风控管理，我顺利通过了自营交易公司 (Prop Firm) 的考核，并按既定规则获得了出资账户与利润分成资格。荣获此项认证证书，充分证明了我恪守风控规则、稳定执行交易策略的专业水准与素养，这也是我长期践行并不断优化的客观化交易理念与量化风险管理体系的最佳体现。
+            </p>
+            <span class="cert-date">13 Juli 2026</span>
+          </div>
+          <div class="cert-card-tilt">
+            <div class="cert-card-inner tilt-card" data-tilt-max="12">
+              <img src="program-achievement-1772597488357.png" alt="Sertifikat The 5% - Muhammad Iksan" class="cert-img zoomable-img">
+            </div>
+          </div>
+        </div>
+
+        <!-- Sertifikat 3: AQUA FUNDED -->
+        <div class="cert-row fade-elem">
+          <div class="cert-card-tilt">
+            <div class="cert-card-inner tilt-card" data-tilt-max="12">
+              <img src="program-achievement-1786332544789.png" alt="Sertifikat AQUA FUNDED - Muhammad Iksan" class="cert-img zoomable-img">
+            </div>
+          </div>
+          <div class="cert-info">
+            <h3 class="cert-title">AQUA FUNDED</h3>
+            <p class="cert-desc">
+              Dengan Strategi yang Objektif dan Risk Management yang Baik saya dapat menyelesaikan Account Funded dan mendapatkan Profit Share sesuai dengan ketentuan dan aturan yang sudah diberikan oleh Perusahaan PropFirm dan mendapat Sertifikat Penghargaan sebagai Trader yang mampu dan berkompeten dalam menjalani aturan yang sudah ditentukan oleh Perusahaan PropFirm, tentu dengan Strategi yang Objektif dan Risk Management yang Baik yang sudah saya jalani dan kembangkan selama ini.
+            </p>
+            <span class="cert-date">17 Januari 2026</span>
+          </div>
+        </div>
+
+        <!-- Sertifikat 4: Propanium (Layout Reversed, Deskripsi Bahasa Rusia) -->
+        <div class="cert-row reverse fade-elem">
+          <div class="cert-info">
+            <h3 class="cert-title">Propanium</h3>
+            <p class="cert-desc">
+              Благодаря объективной торговой стратегии и строгому управлению рисками я успешно прошёл сложный этап оценки в проп-трейдинговой компании и подтвердил свой профессиональный уровень. Получение данного сертификата отличия свидетельствует о моей дисциплине, последовательности и умении соблюдать установленные торговые правила и лимиты риска, опираясь на системный подход и количественный анализ.
+            </p>
+            <span class="cert-date">10 April 2026</span>
+          </div>
+          <div class="cert-card-tilt">
+            <div class="cert-card-inner tilt-card" data-tilt-max="12">
+              <img src="Propanium_evaluation_certificate_10.jpg" alt="Sertifikat Propanium - Muhammad Iksan" class="cert-img zoomable-img">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         Framework Section (Dark Black Theme, Seamless Blend & Animated Line Streams)
+         ------------------------------------------------------------------------ -->
+    <section id="framework" class="framework-section">
+      <!-- Watermark Background Full Rata Kanan Kiri -->
+      <div class="framework-watermark" aria-hidden="true">
+        <span>F</span><span>I</span><span>N</span><span>A</span><span>N</span><span>C</span><span>E</span>
+      </div>
+
+      <div class="framework-container">
+        <header class="framework-header fade-elem">
+          <h2 class="framework-title">Framework</h2>
+        </header>
+
+        <!-- Framework 1: Formula Finansial Menyatu Transparan Tanpa Animasi 3D -->
+        <div class="framework-seamless-wrapper framework-1-wrapper fade-elem">
+          <img src="Framework 1.png" alt="Formula Risk Management dan Return Horizon Muhammad Iksan" class="framework-img">
+          <div class="framework-line-stream stream-1" aria-hidden="true"></div>
+        </div>
+
+        <!-- Framework 2: Bagan Workflow Menyatu Transparan Tanpa Animasi 3D -->
+        <div class="framework-seamless-wrapper framework-2-wrapper fade-elem">
+          <img src="Framework 2.png" alt="Alur Trading Workflow Muhammad Iksan" class="framework-img">
+          <div class="framework-line-stream stream-2" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         Library Section (Asset Allocation & E-Books)
+         ------------------------------------------------------------------------ -->
+    <section id="library" class="library-section">
+      <div class="library-container">
+        
+        <!-- Bagian 1: Asset Allocation & Diagram Bundar Bersih -->
+        <div class="asset-allocation-block fade-elem">
+          <div class="asset-info">
+            <h2 class="asset-brand">Synapse Capital</h2>
+            <h3 class="asset-subtitle">Asset allocation:</h3>
+            <p class="asset-quote">
+              Investing is simple. The hard part is staying patient long enough for compounding to make a simple strategy look smart.
+            </p>
+          </div>
+
+          <!-- Donut Diagram Asset Allocation -->
+          <div class="chart-container">
+            <div class="donut-chart-wrapper">
+              <svg class="donut-svg" viewBox="0 0 300 300" aria-label="Donut Chart Asset Allocation">
+                <!-- Slices: Circumference = 2 * PI * 100 = 628.32 (Rotated -90deg in CSS so 0% starts at 12 o'clock) -->
+                <!-- Stock: 50% = 314.16 (12 o'clock -> 6 o'clock, Right Half) -->
+                <circle class="donut-segment" cx="150" cy="150" r="100" stroke="#6e6e6e"
+                  stroke-dasharray="314.16 314.16" stroke-dashoffset="0" data-label="Stock: 50%"></circle>
+                <!-- Crypto: 20% = 125.66 (6 o'clock -> ~8:24, Bottom-Left) -->
+                <circle class="donut-segment" cx="150" cy="150" r="100" stroke="#888888"
+                  stroke-dasharray="125.66 502.66" stroke-dashoffset="-314.16" data-label="Crypto: 20%"></circle>
+                <!-- RDPU: 15% = 94.25 (~8:24 -> ~10:12, Left) -->
+                <circle class="donut-segment" cx="150" cy="150" r="100" stroke="#b0b0b0"
+                  stroke-dasharray="94.25 534.07" stroke-dashoffset="-439.82" data-label="RDPU: 15%"></circle>
+                <!-- Gold/Cash: 15% = 94.25 (~10:12 -> 12 o'clock, Top-Left) -->
+                <circle class="donut-segment" cx="150" cy="150" r="100" stroke="#d6d6d6"
+                  stroke-dasharray="94.25 534.07" stroke-dashoffset="-534.07" data-label="Gold/Cash: 15%"></circle>
+              </svg>
+              
+              <!-- Center Hole Indicator -->
+              <div class="chart-center-hole">
+                <span class="chart-center-title">Total</span>
+                <span id="chart-active-val" class="chart-center-val">100%</span>
+              </div>
+
+              <!-- Outer Floating Labels -->
+              <div class="chart-labels-overlay" aria-hidden="true">
+                <span class="chart-label-item chart-label-gold">Gold/Cash<br>15%</span>
+                <span class="chart-label-item chart-label-stock">Stock<br>50%</span>
+                <span class="chart-label-item chart-label-crypto">Crypto<br>20%</span>
+                <span class="chart-label-item chart-label-rdpu">RDPU<br>15%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="library-divider fade-elem"></div>
+
+        <!-- Bagian 2: E-Books Showcase -->
+        <div class="ebooks-block">
+          <div class="ebooks-grid">
+            <!-- E-Book 1 (Dengan link Google Drive) -->
+            <div class="ebook-card-wrapper fade-elem">
+              <div class="ebook-tilt">
+                <div class="ebook-cover-inner tilt-card" data-tilt-max="12">
+                  <img src="Cover Book 1.png" alt="Cover E-Book: Basic of Chartist" class="ebook-img zoomable-img">
+                </div>
+              </div>
+              <a href="https://drive.google.com/file/d/17fDi5mjcmHiw5wGDMwb5wNKzGA9LGar-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="ebook-action-badge">Get for Free</a>
+            </div>
+
+            <!-- E-Book 2 -->
+            <div class="ebook-card-wrapper fade-elem">
+              <div class="ebook-tilt">
+                <div class="ebook-cover-inner tilt-card" data-tilt-max="12">
+                  <img src="Cover Book 2.png" alt="Cover E-Book: Psychology and Art of Chartist" class="ebook-img zoomable-img">
+                </div>
+              </div>
+              <span class="ebook-action-badge">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Watermark E-Books Rapat ke Bawah Sesuai Desain Website -->
+      <div class="ebooks-watermark" aria-hidden="true">
+        <span>E</span><span>-</span><span>B</span><span>O</span><span>O</span><span>K</span><span>S</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FootNote / Footer (Tanpa Fade In/Out, Navigasi Vertikal di Tengah)
+       ========================================================================== -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      
+      <!-- Footer Kiri: Identitas & Social Icons -->
+      <div class="footer-left">
+        <h3 class="footer-name">Muhammad Iksan.</h3>
+        <p class="footer-tagline">Chartist - Entrepreneur - Fund Management</p>
+
+        <!-- Social Icons Row (Instagram, Discord, GitHub) -->
+        <div class="footer-socials">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/mahesa.app/" target="_blank" rel="noopener noreferrer" class="social-btn social-instagram" title="Instagram @mahesa.app" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+
+          <!-- Discord -->
+          <a href="https://discord.gg/SSZqq99gZq" target="_blank" rel="noopener noreferrer" class="social-btn social-discord" title="Discord Synapse Capital" aria-label="Discord">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/Iksanapp" target="_blank" rel="noopener noreferrer" class="social-btn social-github" title="GitHub Iksanapp" aria-label="GitHub">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+          </div>
+
+        <p class="footer-copyright">© 2026 Muhammad Iksan. All rights reserved.</p>
+      </div>
+
+      <!-- Footer Tengah: Navigasi Vertikal ABOUT - FRAMEWORK - LIBRARY -->
+      <div class="footer-middle">
+        <nav class="footer-nav" aria-label="Footer Quick Navigation">
+          <a href="#hero" class="footer-nav-link">ABOUT</a>
+          <a href="#framework" class="footer-nav-link">FRAMEWORK</a>
+          <a href="#library" class="footer-nav-link">LIBRARY</a>
+        </nav>
+      </div>
+
+      <!-- Footer Kanan: Disclaimer & Kebijakan -->
+      <div class="footer-right">
+        <p class="footer-disclaimer">
+          Risk Notice: Investment and Trading in financial markets involves substantial risk of loss and is not suitable for every investor. Past performance is no guarantee of future.<br><br>
+          All content presented on this website is for educational and portfolio demonstration purposes only.
+        </p>
+
+        <div class="footer-legal-links">
+          <a href="#">Kebijakan Privasi</a>
+          <span>·</span>
+          <a href="#">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Image Zoom Lightbox Modal
+       ========================================================================== -->
+  <div id="image-lightbox" aria-modal="true" role="dialog" aria-hidden="true">
+    <button class="lightbox-close-btn" aria-label="Close Preview">&times;</button>
+    <img id="lightbox-img" src="" alt="Enlarged Preview">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

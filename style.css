@@ -1,0 +1,1424 @@
+/* ==========================================================================
+   Typography & Font Faces
+   ========================================================================== */
+@font-face {
+  font-family: 'Poppins';
+  src: url('./Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('./Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   CSS Variables & Design Tokens
+   ========================================================================== */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-dark: #000000;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --accent-red: #e50914;
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  
+  /* Glassmorphism Clear */
+  --glass-bg: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(0, 0, 0, 0.16);
+  --glass-blur: blur(8px) saturate(165%);
+  --glass-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  /* Animation Durations */
+  --fade-duration: 2s;
+  --transition-bezier: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Reset & Global Defaults (Standard Native Scroll Without Lag)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+  background-color: var(--bg-primary);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Loading Screen (Matches Loading Screen.png)
+   ========================================================================== */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 8vw 40px;
+  transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1), visibility 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-center {
+  margin: auto 0;
+  text-align: center;
+  transform: translateY(20px);
+}
+
+.loader-kanji {
+  font-size: clamp(64px, 9vw, 110px);
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.1;
+  letter-spacing: 4px;
+}
+
+.loader-pinyin {
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 700;
+  color: var(--accent-red);
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+.loader-footer {
+  width: 100%;
+  max-width: 1400px;
+}
+
+.loader-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #111111;
+  font-weight: 600;
+}
+
+.loader-subtitle {
+  letter-spacing: 0.5px;
+}
+
+.loader-percent {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 3px;
+  background-color: #e8e8e8;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.loader-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: #000000;
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   2-Second Universal Fade In / Fade Out Element Styles
+   ========================================================================== */
+.fade-elem {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--fade-duration) var(--transition-bezier),
+              transform var(--fade-duration) var(--transition-bezier);
+  will-change: opacity, transform;
+}
+
+.fade-elem.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Navbar (Capsule Layout from "Desain CTA")
+   ========================================================================== */
+.navbar-wrapper {
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.navbar-capsule {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  padding: 10px 42px;
+  border: 1.2px solid rgba(17, 17, 17, 0.24);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px) saturate(165%);
+  -webkit-backdrop-filter: blur(8px) saturate(165%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: all 0.4s ease;
+}
+
+.navbar-capsule:hover {
+  background: rgba(255, 255, 255, 0.38);
+  border-color: rgba(17, 17, 17, 0.36);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 20px;
+  color: #000000;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #000000;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Section 1: Hero Section
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px 6vw 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: minmax(0, 580px) auto minmax(0, 440px);
+  justify-content: space-between;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Left Hero Column */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-quote-wrapper {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 36px;
+}
+
+.hero-quote {
+  font-size: clamp(42px, 4.6vw, 62px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.5px;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+/* Garis Vertikal Tengah antara Teks Hero dan Gambar Karakter */
+.hero-center-divider {
+  width: 2.5px;
+  height: 320px;
+  background-color: #000000;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.hero-identity {
+  margin-bottom: 24px;
+}
+
+.hero-name {
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.hero-tag {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-red);
+  margin-top: 4px;
+}
+
+.hero-description {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #333333;
+  margin-bottom: 36px;
+  max-width: 580px;
+}
+
+/* CTA Buttons with Glassmorphism 40% */
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.glass-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 26px;
+  border-radius: 9999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1.2px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: #111111;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transition: left 0.6s ease;
+}
+
+.glass-cta-btn:hover::before {
+  left: 100%;
+}
+
+.glass-cta-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(255, 255, 255, 0.38);
+  border-color: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-cta-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+.glass-cta-btn:hover svg {
+  transform: scale(1.15);
+}
+
+.btn-instagram:hover {
+  color: #e1306c;
+  border-color: rgba(225, 48, 108, 0.4);
+}
+.btn-discord:hover {
+  color: #5865f2;
+  border-color: rgba(88, 101, 242, 0.4);
+}
+.btn-github:hover {
+  color: #000000;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Right Hero Column: Character Card with Bonten at Top Left */
+.hero-right {
+  display: flex;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.character-card {
+  width: 100%;
+  max-width: 440px;
+  border: 1.5px solid #dcdcdc;
+  border-radius: 46px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek Kaca Mengkilap Sama Seperti Gambar Sertifikat */
+.character-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.65) 50%, transparent 85%);
+  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.character-card:hover::before {
+  left: 120%;
+}
+
+.character-card:hover {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.12);
+}
+
+/* Logo Bonten Menyatu dengan Background Karakter & Ukuran Lebih Besar */
+.character-bonten {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 72px;
+  height: auto;
+  z-index: 10;
+  transform: translateZ(35px);
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.character-img-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transform: translateZ(30px);
+  padding-top: 35px;
+  transition: transform 0.3s ease;
+}
+
+.character-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Section 2: Funded Certificate Section
+   ========================================================================== */
+.certificate-section {
+  position: relative;
+  padding: 100px 6vw 120px;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+/* Dynamic Vertical Marquee Tickers in Background */
+.cert-ticker-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.065;
+}
+
+.ticker-column {
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ticker-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.ticker-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: clamp(60px, 7vw, 100px);
+  font-weight: 900;
+  color: #000000;
+  letter-spacing: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 40px 0;
+  user-select: none;
+}
+
+.certificate-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+/* Alternating Certificate Rows */
+.cert-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.cert-row.reverse {
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.cert-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Underline Tebal Konsisten untuk Alpha Capital Group, The 5%, dan AquaFunded */
+.cert-title {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 20px;
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 3.5px;
+  text-underline-offset: 6px;
+  letter-spacing: -0.5px;
+}
+
+.cert-desc {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #333333;
+  margin-bottom: 24px;
+  text-align: justify;
+}
+
+.cert-date {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* 3D Tilt Container for Certificate Images */
+.cert-card-tilt {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+}
+
+.cert-card-inner {
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.2px solid rgba(255, 255, 255, 0.45);
+  position: relative;
+}
+
+/* Animasi Efek Kaca Mengkilap Sama Seperti Navigasi Instagram Hero Section */
+.cert-card-inner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.65) 50%, transparent 85%);
+  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cert-card-inner:hover::before {
+  left: 120%;
+}
+
+.cert-card-inner:hover {
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.16);
+}
+
+.cert-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* ==========================================================================
+   Section 3: Framework Section (Transparent Blend, Large Title, No 3D)
+   ========================================================================== */
+.framework-section {
+  position: relative;
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  padding: 120px 3vw 180px;
+  overflow: hidden;
+}
+
+/* Watermark FINANCE Sedikit Terpotong di Bawah & Jarak Huruf Lebih Rapat */
+.framework-watermark {
+  position: absolute;
+  bottom: -0.09em;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.03em;
+  padding: 0 1vw;
+  font-size: clamp(110px, 22.5vw, 340px);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.05);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  user-select: none;
+  pointer-events: auto;
+  cursor: default;
+  z-index: 1;
+  transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.framework-watermark:hover {
+  color: rgba(255, 255, 255, 0.24);
+}
+
+.framework-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.framework-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.framework-title {
+  font-size: clamp(56px, 6.5vw, 84px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+/* Framework Background Transparan Menyatu dengan Background Utama */
+.framework-seamless-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 70px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  mix-blend-mode: screen;
+}
+
+.framework-1-wrapper {
+  max-width: 1380px;
+}
+
+.framework-2-wrapper {
+  max-width: 1060px;
+}
+
+.framework-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Animasi Cahaya Putih Berjalan Pada Garis Tanpa Canvas */
+.framework-line-stream {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    #a8a8a8 0%,
+    #b5b5b5 36%,
+    #ffffff 48%,
+    #ffffff 52%,
+    #b5b5b5 64%,
+    #a8a8a8 100%
+  );
+  background-size: 280% 280%;
+  mix-blend-mode: multiply;
+  animation: lineStreamRun 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.stream-2 {
+  animation-delay: 3.5s;
+}
+
+@keyframes lineStreamRun {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/* ==========================================================================
+   Section 4: Library Section (Asset Allocation & E-Books)
+   ========================================================================== */
+.library-section {
+  position: relative;
+  background-color: var(--bg-primary);
+  padding: 120px 6vw 140px;
+  overflow: hidden;
+}
+
+.library-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.library-container > * {
+  pointer-events: auto;
+}
+
+.ebooks-grid {
+  pointer-events: none;
+}
+
+.ebooks-grid > * {
+  pointer-events: auto;
+}
+
+/* Part 1: Asset Allocation */
+.asset-allocation-block {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 90px;
+}
+
+.asset-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-brand {
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.asset-subtitle {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 24px;
+}
+
+.asset-quote {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333333;
+  max-width: 520px;
+}
+
+/* Donut Chart Tanpa Rotasi Berputar */
+.chart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.donut-chart-wrapper {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.donut-svg {
+  width: 100%;
+  height: 100%;
+  transform-box: fill-box;
+  transform-origin: center center;
+  /* Diputar -90deg agar titik 0% dimulai tepat dari jam 12 (atas) sesuai label */
+  transform: rotate(-90deg);
+  transition: opacity 1s ease;
+}
+
+.donut-segment {
+  fill: transparent;
+  stroke-width: 44;
+  cursor: pointer;
+  transition: stroke-width 0.3s ease, filter 0.3s ease;
+}
+
+.donut-segment:hover {
+  stroke-width: 48;
+  filter: brightness(1.1);
+}
+
+.chart-center-hole {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.chart-center-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #888888;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.chart-center-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* Chart Labels Around Diagram */
+.chart-labels-overlay {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+}
+
+.chart-label-item {
+  position: absolute;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111111;
+  text-align: center;
+}
+
+.chart-label-gold { top: -12px; left: 26%; transform: translateX(-50%); }
+.chart-label-stock { top: 50%; right: -64px; transform: translateY(-50%); }
+.chart-label-crypto { bottom: -16px; left: 16%; transform: translateX(-50%); }
+.chart-label-rdpu { top: 42%; left: -56px; transform: translateY(-50%); }
+
+/* Divider Line */
+.library-divider {
+  width: 100%;
+  height: 1.2px;
+  background-color: #e2e2e2;
+  margin: 60px 0 90px;
+}
+
+/* Part 2: E-Books Showcase */
+.ebooks-block {
+  position: relative;
+  pointer-events: none;
+}
+
+/* Watermark E-Books Sedikit Terpotong di Bawah & Jarak Huruf Lebih Rapat */
+.ebooks-watermark {
+  position: absolute;
+  bottom: -0.08em;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.02em;
+  padding: 0 1vw;
+  font-size: clamp(100px, 20.5vw, 310px);
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.045);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  user-select: none;
+  pointer-events: auto;
+  cursor: default;
+  z-index: 1;
+  transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ebooks-watermark:hover {
+  color: rgba(0, 0, 0, 0.22);
+}
+
+.ebooks-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.ebook-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ebook-tilt {
+  perspective: 1200px;
+  width: 100%;
+}
+
+.ebook-cover-inner {
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ebook-cover-inner:hover {
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.18);
+}
+
+.ebook-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ebook-action-badge {
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
+  padding: 8px 24px;
+  border-radius: 9999px;
+  background: #f4f4f4;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.ebook-card-wrapper:hover .ebook-action-badge {
+  background: #111111;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Section 5: FootNote / Footer
+   ========================================================================== */
+.footer-section {
+  position: relative;
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  padding: 80px 6vw 50px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Footer Left */
+.footer-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 26px;
+}
+
+/* Social Logos with Brand Color Reveal */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff;
+  transition: fill 0.35s ease, transform 0.35s ease;
+  z-index: 2;
+}
+
+.social-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+/* Instagram Color Glow */
+.social-btn.social-instagram:hover::before,
+.social-btn.social-instagram.active::before {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  opacity: 1;
+}
+.social-btn.social-instagram:hover,
+.social-btn.social-instagram.active {
+  box-shadow: 0 0 24px rgba(214, 36, 159, 0.6);
+  border-color: transparent;
+  transform: translateY(-4px) scale(1.1);
+}
+
+/* Discord Color Glow */
+.social-btn.social-discord:hover::before,
+.social-btn.social-discord.active::before {
+  background-color: #5865f2;
+  opacity: 1;
+}
+.social-btn.social-discord:hover,
+.social-btn.social-discord.active {
+  box-shadow: 0 0 24px rgba(88, 101, 242, 0.7);
+  border-color: transparent;
+  transform: translateY(-4px) scale(1.1);
+}
+
+/* GitHub Color Glow */
+.social-btn.social-github:hover::before,
+.social-btn.social-github.active::before {
+  background-color: #ffffff;
+  opacity: 1;
+}
+.social-btn.social-github:hover svg,
+.social-btn.social-github.active svg {
+  fill: #111111;
+}
+.social-btn.social-github:hover,
+.social-btn.social-github.active {
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.6);
+  border-color: transparent;
+  transform: translateY(-4px) scale(1.1);
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Footer Middle Navigation Vertikal (ABOUT - FRAMEWORK - LIBRARY) */
+.footer-middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-nav-link {
+  font-family: var(--font-family);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease, transform 0.3s ease;
+  padding: 4px 0;
+}
+
+.footer-nav-link:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-nav-sep {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 10px;
+}
+
+/* Footer Right */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 480px;
+}
+
+.footer-disclaimer {
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 20px;
+}
+
+.footer-legal-links {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  gap: 16px;
+}
+
+.footer-legal-links a:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Image Lightbox Modal
+   ========================================================================== */
+#image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  cursor: zoom-out;
+}
+
+#image-lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#image-lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+  transform: scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#image-lightbox.active img {
+  transform: scale(1);
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+
+.lightbox-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+  .hero-quote-wrapper {
+    justify-content: center;
+  }
+  .hero-center-divider {
+    display: none;
+  }
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-cta-group {
+    justify-content: center;
+  }
+  .cert-row,
+  .cert-row.reverse {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .cert-row.reverse .cert-info {
+    order: 2;
+  }
+  .cert-row.reverse .cert-card-tilt {
+    order: 1;
+  }
+  .asset-allocation-block {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .asset-quote {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .footer-container {
+    flex-direction: column;
+    gap: 36px;
+    text-align: center;
+  }
+  .footer-right {
+    max-width: 100%;
+    align-items: center;
+  }
+  .footer-socials {
+    justify-content: center;
+  }
+  .footer-middle {
+    order: 2;
+  }
+  .footer-right {
+    order: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-capsule {
+    gap: 16px;
+    padding: 8px 24px;
+  }
+  .nav-brand {
+    font-size: 17px;
+  }
+  .nav-links {
+    gap: 16px;
+  }
+  .nav-link {
+    font-size: 12px;
+  }
+  .ebooks-grid {
+    grid-template-columns: 1fr;
+  }
+  /* Perbesar judul Hero Quote khusus layar HP */
+  .hero-quote {
+    font-size: clamp(38px, 10vw, 52px);
+    line-height: 1.06;
+  }
+  /* Pastikan Watermark FINANCE langsung terlihat otomatis di HP */
+  .framework-section {
+    padding-bottom: 120px;
+  }
+  .framework-watermark {
+    font-size: clamp(60px, 19.5vw, 140px);
+    color: rgba(255, 255, 255, 0.14);
+  }
+  /* Dekatkan label teks Asset Allocation ke diagram bundar agar tidak terpotong di HP */
+  .chart-container {
+    margin: 28px 0;
+  }
+  .donut-chart-wrapper {
+    width: 240px;
+    height: 240px;
+  }
+  .chart-center-hole {
+    width: 106px;
+    height: 106px;
+  }
+  .chart-center-title {
+    font-size: 11px;
+  }
+  .chart-center-val {
+    font-size: 19px;
+  }
+  .chart-labels-overlay {
+    inset: 0;
+  }
+  .chart-label-item {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .chart-label-gold {
+    top: -32px;
+    left: 24%;
+    transform: translateX(-50%);
+  }
+  .chart-label-stock {
+    top: 50%;
+    right: -44px;
+    transform: translateY(-50%);
+  }
+  .chart-label-crypto {
+    bottom: -34px;
+    left: 18%;
+    transform: translateX(-50%);
+  }
+  .chart-label-rdpu {
+    top: 42%;
+    left: -42px;
+    transform: translateY(-50%);
+  }
+}
