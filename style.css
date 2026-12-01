@@ -1364,29 +1364,32 @@ button {
     grid-template-columns: 1fr;
   }
   /* Perbesar judul Hero Quote khusus layar HP */
-  .hero-quote {
-    font-size: clamp(38px, 10vw, 52px);
-    line-height: 1.06;
+  .hero-section {
+    padding: 120px 4vw 64px;
   }
-  /* Pastikan Watermark FINANCE langsung terlihat otomatis di HP */
+  .hero-quote {
+    font-size: clamp(40px, 11.5vw, 56px);
+    line-height: 1.04;
+  }
+  /* Pastikan Watermark FINANCE langsung muncul jelas otomatis di HP */
   .framework-section {
     padding-bottom: 120px;
   }
   .framework-watermark {
-    font-size: clamp(60px, 19.5vw, 140px);
-    color: rgba(255, 255, 255, 0.14);
+    font-size: clamp(58px, 19vw, 130px);
+    color: rgba(255, 255, 255, 0.24);
   }
   /* Dekatkan label teks Asset Allocation ke diagram bundar agar tidak terpotong di HP */
   .chart-container {
-    margin: 28px 0;
+    margin: 24px 0;
   }
   .donut-chart-wrapper {
     width: 240px;
     height: 240px;
   }
   .chart-center-hole {
-    width: 106px;
-    height: 106px;
+    width: 114px;
+    height: 114px;
   }
   .chart-center-title {
     font-size: 11px;
@@ -1399,26 +1402,26 @@ button {
   }
   .chart-label-item {
     font-size: 12px;
-    line-height: 1.25;
+    line-height: 1.2;
   }
   .chart-label-gold {
-    top: -32px;
-    left: 24%;
+    top: -10px;
+    left: 25%;
     transform: translateX(-50%);
   }
   .chart-label-stock {
     top: 50%;
-    right: -44px;
+    right: -28px;
     transform: translateY(-50%);
   }
   .chart-label-crypto {
-    bottom: -34px;
-    left: 18%;
+    bottom: -12px;
+    left: 22%;
     transform: translateX(-50%);
   }
   .chart-label-rdpu {
     top: 42%;
-    left: -42px;
+    left: -24px;
     transform: translateY(-50%);
   }
 }
