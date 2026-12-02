@@ -1,6 +1,6 @@
 /**
  * Muhammad Iksan, S.H — Interactive Portfolio Script
- * Pure Vanilla JavaScript (Standard Native Scroll Without Lag)
+ * Pure Vanilla JavaScript (Standard Native Scroll + Typography & Scroll Reveal)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   let scrollVelocity = 0;
   let lastScrollY = window.scrollY;
+  let loaderDone = false;
 
   // Lightweight native passive scroll listener to drive ticker acceleration
   window.addEventListener('scroll', () => {
@@ -33,7 +34,197 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     2. Loading Screen Animation (Matches Loading Screen.png)
+     2. Typography Animation Engines
+        - Split Text Reveal (.anim-split)
+        - Scramble Typography (.anim-scramble)
+        - TypeWriter Overlay (.anim-typewriter)
+     ========================================================================== */
+
+  // --- A. Split Text Reveal ---
+  function prepareSplitText(el) {
+    if (!el || el.dataset.splitPrepared) return;
+    const rawText = el.textContent.trim();
+    el.setAttribute('aria-label', rawText);
+    const baseDelay = parseInt(el.dataset.splitDelay || '0', 10);
+    const stepDelay = parseInt(el.dataset.splitStep || '35', 10);
+
+    el.innerHTML = '';
+    const chars = Array.from(rawText);
+    chars.forEach((ch, idx) => {
+      if (ch === ' ') {
+        const spaceSpan = document.createElement('span');
+        spaceSpan.innerHTML = '&nbsp;';
+        spaceSpan.style.display = 'inline-block';
+        el.appendChild(spaceSpan);
+      } else {
+        const mask = document.createElement('span');
+        mask.className = 'split-mask';
+        mask.setAttribute('aria-hidden', 'true');
+
+        const inner = document.createElement('span');
+        inner.className = 'split-char';
+        inner.textContent = ch;
+        inner.style.transitionDelay = `${baseDelay + idx * stepDelay}ms`;
+
+        mask.appendChild(inner);
+        el.appendChild(mask);
+      }
+    });
+
+    el.dataset.splitPrepared = 'true';
+  }
+
+  function triggerSplitText(el, show) {
+    if (!el) return;
+    if (show) {
+      requestAnimationFrame(() => el.classList.add('split-active'));
+    } else {
+      el.classList.remove('split-active');
+    }
+  }
+
+  // --- B. Scramble Typography ---
+  const SCRAMBLE_UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const SCRAMBLE_MIXED = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+
+  function prepareScramble(el) {
+    if (!el || el.dataset.scramblePrepared) return;
+    const rawHtml = el.innerHTML;
+    const lines = rawHtml.split(/<br\s*\/?>/i).map((line) => line.replace(/<[^>]+>/g, '').trim());
+
+    el.innerHTML = '';
+    lines.forEach((lineText, idx) => {
+      const span = document.createElement('span');
+      span.className = 'scramble-line';
+      span.dataset.targetText = lineText;
+      span.textContent = lineText;
+      el.appendChild(span);
+      if (idx < lines.length - 1) {
+        el.appendChild(document.createElement('br'));
+      }
+    });
+    el.dataset.scramblePrepared = 'true';
+  }
+
+  function triggerScramble(el) {
+    if (!el) return;
+    if (el._scrambleRaf) cancelAnimationFrame(el._scrambleRaf);
+
+    const mode = el.dataset.scrambleMode === 'upper' ? SCRAMBLE_UPPER : SCRAMBLE_MIXED;
+    const lines = el.querySelectorAll('.scramble-line');
+    const duration = 1250;
+    const start = performance.now();
+
+    function frame(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+
+      lines.forEach((lineEl, lineIdx) => {
+        const target = lineEl.dataset.targetText || '';
+        const chars = Array.from(target);
+        // Stagger reveal slightly per line
+        const lineProgress = Math.max(0, Math.min(1, (progress - lineIdx * 0.08) / (1 - Math.min(0.4, (lines.length - 1) * 0.08))));
+        const lockedCount = Math.floor(lineProgress * chars.length);
+
+        let output = '';
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          if (/[\s“”":.,\-&]/.test(ch)) {
+            output += ch;
+          } else if (i < lockedCount || progress >= 1) {
+            output += ch;
+          } else {
+            output += mode[Math.floor(Math.random() * mode.length)];
+          }
+        }
+        lineEl.textContent = output;
+      });
+
+      if (progress < 1) {
+        el._scrambleRaf = requestAnimationFrame(frame);
+      } else {
+        lines.forEach((lineEl) => {
+          lineEl.textContent = lineEl.dataset.targetText || '';
+        });
+      }
+    }
+
+    el._scrambleRaf = requestAnimationFrame(frame);
+  }
+
+  // --- C. TypeWriter Animation (Zero Layout Shift) ---
+  function prepareTypewriter(el) {
+    if (!el || el.dataset.twPrepared) return;
+    const fullText = el.textContent.replace(/\s+/g, ' ').trim();
+    el.dataset.fullText = fullText;
+    el.innerHTML = '';
+
+    const ghost = document.createElement('span');
+    ghost.className = 'tw-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = fullText;
+
+    const live = document.createElement('span');
+    live.className = 'tw-live';
+    live.textContent = '';
+
+    el.appendChild(ghost);
+    el.appendChild(live);
+    el.dataset.twPrepared = 'true';
+  }
+
+  function triggerTypewriter(el, show) {
+    if (!el) return;
+    if (el._twRaf) cancelAnimationFrame(el._twRaf);
+
+    const live = el.querySelector('.tw-live');
+    const fullText = el.dataset.fullText || '';
+    if (!live) return;
+
+    if (!show) {
+      live.textContent = '';
+      live.classList.remove('typing');
+      return;
+    }
+
+    const chars = Array.from(fullText);
+    const duration = Math.min(2300, Math.max(1200, chars.length * 10));
+    const start = performance.now();
+    live.classList.add('typing');
+
+    function step(now) {
+      const elapsed = now - start;
+      const ratio = Math.min(elapsed / duration, 1);
+      const count = Math.floor(ratio * chars.length);
+
+      live.textContent = chars.slice(0, count).join('');
+
+      if (ratio < 1) {
+        el._twRaf = requestAnimationFrame(step);
+      } else {
+        live.textContent = fullText;
+        live.classList.remove('typing');
+      }
+    }
+
+    el._twRaf = requestAnimationFrame(step);
+  }
+
+  // Prepare all typography elements immediately on load
+  document.querySelectorAll('.anim-split').forEach(prepareSplitText);
+  document.querySelectorAll('.anim-scramble').forEach(prepareScramble);
+  document.querySelectorAll('.anim-typewriter').forEach(prepareTypewriter);
+
+  // Trigger Split Text Reveal on Loading Screen immediately
+  const loaderKanji = document.querySelector('.loader-kanji');
+  const loaderPinyin = document.querySelector('.loader-pinyin');
+  requestAnimationFrame(() => {
+    triggerSplitText(loaderKanji, true);
+    triggerSplitText(loaderPinyin, true);
+  });
+
+  /* ==========================================================================
+     3. Loading Screen Progress Animation (Matches Loading Screen.png)
      ========================================================================== */
   const loadingScreen = document.getElementById('loading-screen');
   const loaderPercent = document.getElementById('loader-percent');
@@ -46,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateLoader(currentTime) {
     const elapsed = currentTime - startTime;
     const progressRatio = Math.min(elapsed / loadDuration, 1);
-    
+
     // EaseOutCubic curve for natural progress feel
     loadProgress = Math.floor(100 * (1 - Math.pow(1 - progressRatio, 3)));
 
@@ -56,7 +247,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (progressRatio < 1) {
       requestAnimationFrame(updateLoader);
     } else {
-      // Completed 100%
       if (loaderPercent) loaderPercent.textContent = '100%';
       if (loaderBarFill) loaderBarFill.style.width = '100%';
 
@@ -64,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (loadingScreen) {
           loadingScreen.classList.add('hidden');
         }
-        // Initialize visible elements in hero section
+        loaderDone = true;
         triggerInitialElements();
       }, 350);
     }
@@ -73,40 +263,74 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(updateLoader);
 
   /* ==========================================================================
-     3. Universal 2-Second Fade In & Fade Out on Scroll
+     4. Scroll Reveal + Crossfade via Intersection Observer
+        (Applies to all elements across the website EXCEPT FootNote)
      ========================================================================== */
-  const fadeElements = document.querySelectorAll('.fade-elem');
+  function activateContainerTypography(container, show) {
+    if (!container) return;
 
-  const fadeObserver = new IntersectionObserver(
+    if (container.classList.contains('anim-split')) {
+      triggerSplitText(container, show);
+    }
+    container.querySelectorAll('.anim-split').forEach((el) => triggerSplitText(el, show));
+
+    if (show) {
+      if (container.classList.contains('anim-scramble')) {
+        triggerScramble(container);
+      }
+      container.querySelectorAll('.anim-scramble').forEach((el) => triggerScramble(el));
+    }
+
+    if (container.classList.contains('anim-typewriter')) {
+      triggerTypewriter(container, show);
+    }
+    container.querySelectorAll('.anim-typewriter').forEach((el) => triggerTypewriter(el, show));
+  }
+
+  const fadeElements = document.querySelectorAll('.fade-elem, .scroll-reveal');
+
+  const scrollRevealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
+        const el = entry.target;
+        const insideHero = Boolean(el.closest('#hero'));
+
+        // Wait until loading screen finishes before revealing Hero
+        if (insideHero && !loaderDone) return;
+
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          if (!el.classList.contains('visible')) {
+            el.classList.add('visible');
+            activateContainerTypography(el, true);
+          }
         } else {
-          // Fade Out when leaving viewport as requested
-          entry.target.classList.remove('visible');
+          if (el.classList.contains('visible')) {
+            el.classList.remove('visible');
+            activateContainerTypography(el, false);
+          }
         }
       });
     },
     {
-      threshold: 0.1,
-      rootMargin: '0px 0px -40px 0px',
+      threshold: [0.06, 0.14],
+      rootMargin: '-25px 0px -25px 0px',
     }
   );
 
-  fadeElements.forEach((el) => fadeObserver.observe(el));
+  fadeElements.forEach((el) => scrollRevealObserver.observe(el));
 
   function triggerInitialElements() {
-    const heroElements = document.querySelectorAll('#hero .fade-elem');
+    const heroElements = document.querySelectorAll('#hero .fade-elem, #hero .scroll-reveal');
     heroElements.forEach((el, index) => {
       setTimeout(() => {
         el.classList.add('visible');
-      }, index * 160);
+        activateContainerTypography(el, true);
+      }, index * 140);
     });
   }
 
   /* ==========================================================================
-     4. 3D Interactive Mouse Parallax / Tilt
+     5. 3D Interactive Mouse Parallax / Tilt
      Applied to: Character Card, Certificate Images, and E-Books
      ========================================================================== */
   const tiltCards = document.querySelectorAll('.tilt-card');
@@ -124,8 +348,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const mouseX = e.clientX - bounds.left;
       const mouseY = e.clientY - bounds.top;
 
-      const xPct = (mouseX / bounds.width - 0.5) * 2; // -1 to +1
-      const yPct = (mouseY / bounds.height - 0.5) * 2; // -1 to +1
+      const xPct = (mouseX / bounds.width - 0.5) * 2;
+      const yPct = (mouseY / bounds.height - 0.5) * 2;
 
       const rotateX = -yPct * maxTilt;
       const rotateY = xPct * maxTilt;
@@ -143,10 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     5. Funded Certificate Vertical Text Ticker Animation
-     - Slow automatic movement from top to bottom when page is stationary
-     - Dynamically accelerates with scroll velocity
-     - Alternating staggered speeds for 3 columns with seamless infinite loop
+     6. Funded Certificate Vertical Text Ticker Animation
      ========================================================================== */
   const tickerCols = [
     { id: '#ticker-col-1', baseSpeed: 0.75, boostFactor: 0.45, offset: -400 },
@@ -157,7 +378,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const tracks = tickerCols.map((col) => {
     const el = document.querySelector(`${col.id} .ticker-track`);
     if (el) {
-      // Duplicate text content to ensure endless, glitch-free vertical looping
       el.innerHTML += el.innerHTML;
     }
     return {
@@ -169,7 +389,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function animateTicker() {
-    // Smooth velocity decay
     scrollVelocity *= 0.93;
     if (scrollVelocity < 0.01) scrollVelocity = 0;
 
@@ -177,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!track.el) return;
       const halfHeight = track.el.scrollHeight / 2 || 1400;
       const currentSpeed = track.baseSpeed + scrollVelocity * track.boostFactor;
-      
+
       track.pos += currentSpeed;
       if (track.pos >= 0) {
         track.pos -= halfHeight;
@@ -192,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(animateTicker);
 
   /* ==========================================================================
-     6. Library Asset Allocation Donut Chart Interaction
+     7. Library Asset Allocation Donut Chart Interaction
      ========================================================================== */
   const donutSegments = document.querySelectorAll('.donut-segment');
   const chartValText = document.getElementById('chart-active-val');
@@ -213,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     7. Image Lightbox Zoom Feature (Certificates & E-Books)
+     8. Image Lightbox Zoom Feature (Certificates & E-Books)
      ========================================================================== */
   const lightbox = document.getElementById('image-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -239,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     8. Footer Brand Color Reveal on Hover / Click
+     9. Footer Brand Color Reveal on Hover / Click
      ========================================================================== */
   const socialBtns = document.querySelectorAll('.social-btn');
 
@@ -247,8 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', function () {
       socialBtns.forEach((b) => b.classList.remove('active'));
       this.classList.add('active');
-      
-      // Auto-remove active state after 2 seconds
+
       setTimeout(() => {
         this.classList.remove('active');
       }, 2000);
@@ -256,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     9. Navbar Active Link Update on Scroll
+     10. Navbar Active Link Update on Scroll
      (ABOUT mencakup Hero Section dan Funded Certificate Section)
      ========================================================================== */
   const navLinks = document.querySelectorAll('.nav-link');
@@ -274,7 +492,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // CTA ABOUT mencakup Hero Section (#hero) dan bagian Sertifikat (#certificates)
     const activeTarget = (current === 'hero' || current === 'certificates') ? '#hero' : `#${current}`;
 
     navLinks.forEach((link) => {

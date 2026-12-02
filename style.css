@@ -181,17 +181,93 @@ button {
 }
 
 /* ==========================================================================
-   2-Second Universal Fade In / Fade Out Element Styles
+   Scroll Reveal & Crossfade Animations (All Elements Except FootNote)
    ========================================================================== */
-.fade-elem {
+.fade-elem,
+.scroll-reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity var(--fade-duration) var(--transition-bezier),
-              transform var(--fade-duration) var(--transition-bezier);
+  transform: translate3d(0, 26px, 0) scale(0.984);
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.fade-elem.visible {
+.fade-elem.visible,
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Split Text Reveal Typography */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.15;
+}
+
+.split-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 115%, 0) rotate(3deg);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.anim-split.split-active .split-char {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+/* Scramble Typography Line Stability */
+.scramble-line {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* TypeWriter Typography (Zero Layout-Shift Overlay) */
+.anim-typewriter {
+  position: relative;
+}
+
+.tw-ghost {
+  visibility: hidden;
+  pointer-events: none;
+  display: block;
+}
+
+.tw-live {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+}
+
+.tw-live.typing::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 400;
+  opacity: 0.85;
+  animation: twCaretBlink 0.7s step-end infinite;
+}
+
+@keyframes twCaretBlink {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0; }
+}
+
+/* Explicit Fade In for Certificate Titles */
+.cert-title-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.visible .cert-title-fade {
   opacity: 1;
   transform: translateY(0);
 }
@@ -659,13 +735,14 @@ button {
 }
 
 /* ==========================================================================
-   Section 3: Framework Section (Transparent Blend, Large Title, No 3D)
+   Section 3: Framework Section (Transparent Blend, Large Title, Tight Spacing)
    ========================================================================== */
 .framework-section {
   position: relative;
+  isolation: isolate;
   background-color: var(--bg-dark);
   color: #ffffff;
-  padding: 120px 3vw 180px;
+  padding: 100px 3vw 190px;
   overflow: hidden;
 }
 
@@ -696,9 +773,8 @@ button {
   color: rgba(255, 255, 255, 0.24);
 }
 
+/* Jangan pakai position/z-index di .framework-container agar tidak mengisolasi mix-blend-mode */
 .framework-container {
-  position: relative;
-  z-index: 2;
   max-width: 1400px;
   margin: 0 auto;
   display: flex;
@@ -707,8 +783,10 @@ button {
 }
 
 .framework-header {
+  position: relative;
+  z-index: 2;
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 0;
 }
 
 .framework-title {
@@ -718,11 +796,12 @@ button {
   letter-spacing: -1px;
 }
 
-/* Framework Background Transparan Menyatu dengan Background Utama */
+/* Framework Background Transparan Menyatu dengan Background Utama tanpa menutupi Watermark */
 .framework-seamless-wrapper {
   position: relative;
+  z-index: 2;
   width: 100%;
-  margin-bottom: 70px;
+  margin-bottom: 0;
   background: transparent;
   display: flex;
   justify-content: center;
@@ -731,6 +810,7 @@ button {
   border-radius: 0;
   box-shadow: none;
   mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .framework-1-wrapper {
@@ -739,6 +819,8 @@ button {
 
 .framework-2-wrapper {
   max-width: 1060px;
+  margin-top: -13.5%;
+  margin-bottom: 10px;
 }
 
 .framework-img {
@@ -850,27 +932,40 @@ button {
   max-width: 520px;
 }
 
-/* Donut Chart Tanpa Rotasi Berputar */
+/* Donut Chart Berputar Smooth dengan Teks Mengorbit Sesuai Bar */
 .chart-container {
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  padding: 64px 86px;
 }
 
 .donut-chart-wrapper {
   position: relative;
-  width: 380px;
-  height: 380px;
+  width: 340px;
+  height: 340px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+.donut-rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: donutOrbitSpin 32s linear infinite;
+  will-change: transform;
+}
+
+.donut-chart-wrapper:hover .donut-rotor,
+.donut-chart-wrapper:hover .chart-label-text {
+  animation-play-state: paused;
+}
+
 .donut-svg {
   width: 100%;
   height: 100%;
-  transform-box: fill-box;
   transform-origin: center center;
   /* Diputar -90deg agar titik 0% dimulai tepat dari jam 12 (atas) sesuai label */
   transform: rotate(-90deg);
@@ -891,8 +986,8 @@ button {
 
 .chart-center-hole {
   position: absolute;
-  width: 160px;
-  height: 160px;
+  width: 150px;
+  height: 150px;
   background: #ffffff;
   border-radius: 50%;
   box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.06);
@@ -901,6 +996,7 @@ button {
   justify-content: center;
   align-items: center;
   pointer-events: none;
+  z-index: 3;
 }
 
 .chart-center-title {
@@ -917,25 +1013,45 @@ button {
   color: #111111;
 }
 
-/* Chart Labels Around Diagram */
-.chart-labels-overlay {
+/* Orbiting Chart Labels Around Diagram */
+.chart-labels-orbit {
   position: absolute;
-  inset: -20px;
+  inset: 0;
   pointer-events: none;
 }
 
-.chart-label-item {
+.chart-label-anchor {
   position: absolute;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #111111;
+  transform: translate(-50%, -50%);
   text-align: center;
+  pointer-events: none;
 }
 
-.chart-label-gold { top: -12px; left: 26%; transform: translateX(-50%); }
-.chart-label-stock { top: 50%; right: -64px; transform: translateY(-50%); }
-.chart-label-crypto { bottom: -16px; left: 16%; transform: translateX(-50%); }
-.chart-label-rdpu { top: 42%; left: -56px; transform: translateY(-50%); }
+.chart-label-text {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #111111;
+  white-space: nowrap;
+  animation: donutOrbitCounterSpin 32s linear infinite;
+  will-change: transform;
+}
+
+.label-pos-gold { left: 24.1%; top: -0.8%; }
+.label-pos-stock { left: 109%; top: 50%; }
+.label-pos-crypto { left: 16.5%; top: 96.1%; }
+.label-pos-rdpu { left: -6.3%; top: 41.1%; }
+
+@keyframes donutOrbitSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes donutOrbitCounterSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
 
 /* Divider Line */
 .library-divider {
@@ -1368,60 +1484,58 @@ button {
     padding: 120px 4vw 64px;
   }
   .hero-quote {
-    font-size: clamp(40px, 11.5vw, 56px);
+    font-size: clamp(34px, 9.8vw, 50px);
     line-height: 1.04;
   }
-  /* Pastikan Watermark FINANCE langsung muncul jelas otomatis di HP */
+  /* Rapikan jarak Framework 1 & 2 dan perbesar Watermark FINANCE full rata kiri-kanan di HP */
   .framework-section {
-    padding-bottom: 120px;
+    padding: 76px 3vw 135px;
+  }
+  .framework-header {
+    margin-bottom: -6px;
+  }
+  .framework-2-wrapper {
+    margin-top: -15%;
+    margin-bottom: 0;
   }
   .framework-watermark {
-    font-size: clamp(58px, 19vw, 130px);
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 0.5vw;
+    font-size: clamp(72px, 23vw, 175px);
     color: rgba(255, 255, 255, 0.24);
   }
-  /* Dekatkan label teks Asset Allocation ke diagram bundar agar tidak terpotong di HP */
+  .ebooks-watermark {
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 1vw;
+    font-size: clamp(62px, 20.5vw, 160px);
+  }
+  /* Chart bundar & label mengorbit proporsional di HP tanpa terpotong */
   .chart-container {
-    margin: 24px 0;
+    padding: 52px 16px;
+    margin: 12px 0;
   }
   .donut-chart-wrapper {
-    width: 240px;
-    height: 240px;
+    width: 196px;
+    height: 196px;
   }
   .chart-center-hole {
-    width: 114px;
-    height: 114px;
+    width: 96px;
+    height: 96px;
   }
   .chart-center-title {
-    font-size: 11px;
+    font-size: 10px;
   }
   .chart-center-val {
-    font-size: 19px;
+    font-size: 17px;
   }
-  .chart-labels-overlay {
-    inset: 0;
+  .chart-label-text {
+    font-size: 10.5px;
+    line-height: 1.18;
   }
-  .chart-label-item {
-    font-size: 12px;
-    line-height: 1.2;
-  }
-  .chart-label-gold {
-    top: -10px;
-    left: 25%;
-    transform: translateX(-50%);
-  }
-  .chart-label-stock {
-    top: 50%;
-    right: -28px;
-    transform: translateY(-50%);
-  }
-  .chart-label-crypto {
-    bottom: -12px;
-    left: 22%;
-    transform: translateX(-50%);
-  }
-  .chart-label-rdpu {
-    top: 42%;
-    left: -24px;
-    transform: translateY(-50%);
-  }
+  .label-pos-gold { left: 22.8%; top: -3.5%; }
+  .label-pos-stock { left: 112%; top: 50%; }
+  .label-pos-crypto { left: 14.7%; top: 98.5%; }
+  .label-pos-rdpu { left: -10%; top: 40.6%; }
 }
