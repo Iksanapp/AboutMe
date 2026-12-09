@@ -209,9 +209,9 @@ button {
 .split-char {
   display: inline-block;
   opacity: 0;
-  transform: translate3d(0, 115%, 0) rotate(3deg);
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 115%, 0) rotate(2.5deg);
+  transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
 }
 
@@ -226,7 +226,7 @@ button {
   white-space: nowrap;
 }
 
-/* TypeWriter Typography (Zero Layout-Shift Overlay) */
+/* TypeWriter Typography (Zero Layout-Shift & Ultra-Smooth Per-Char Fade) */
 .anim-typewriter {
   position: relative;
 }
@@ -245,13 +245,32 @@ button {
   display: block;
 }
 
-.tw-live.typing::after {
-  content: '|';
+.tw-c {
+  display: inline;
+  opacity: 0;
+  transition: opacity 0.36s ease-out;
+}
+
+.tw-c.on {
+  opacity: 1;
+}
+
+.tw-caret {
   display: inline-block;
-  margin-left: 2px;
+  width: 0;
+  height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.tw-caret::after {
+  content: '|';
+  position: absolute;
+  left: 1px;
+  bottom: -0.05em;
   font-weight: 400;
   opacity: 0.85;
-  animation: twCaretBlink 0.7s step-end infinite;
+  animation: twCaretBlink 0.75s step-end infinite;
 }
 
 @keyframes twCaretBlink {
@@ -263,13 +282,80 @@ button {
 .cert-title-fade {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .visible .cert-title-fade {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ==========================================================================
+   Corner Hanging Vines Decoration (Akar.png — Fixed on Screen & Wind Sway)
+   ========================================================================== */
+.corner-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+
+.corner-vine {
+  position: absolute;
+  top: -12px;
+  width: clamp(120px, 12.5vw, 200px);
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.corner-vine-left {
+  left: -14px;
+  transform-origin: 50% 0%;
+  animation: windSwayLeft 6.2s ease-in-out infinite;
+}
+
+.corner-vine-right {
+  right: -14px;
+  transform-origin: 65% 0%;
+  animation: windSwayRight 7.4s ease-in-out -1.8s infinite;
+}
+
+@keyframes windSwayLeft {
+  0%, 100% {
+    transform: scaleX(-1) rotate(0deg) translate3d(0, 0, 0);
+  }
+  22% {
+    transform: scaleX(-1) rotate(4.6deg) translate3d(6px, 4px, 0);
+  }
+  48% {
+    transform: scaleX(-1) rotate(-2.8deg) translate3d(-4px, 2px, 0);
+  }
+  74% {
+    transform: scaleX(-1) rotate(3.4deg) translate3d(4px, 3px, 0);
+  }
+}
+
+@keyframes windSwayRight {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  26% {
+    transform: rotate(-4.8deg) translate3d(-6px, 4px, 0);
+  }
+  54% {
+    transform: rotate(3.0deg) translate3d(4px, 2px, 0);
+  }
+  78% {
+    transform: rotate(-3.2deg) translate3d(-4px, 3px, 0);
+  }
 }
 
 /* ==========================================================================
@@ -356,7 +442,7 @@ button {
 .hero-section {
   position: relative;
   min-height: 100vh;
-  padding: 140px 6vw 80px;
+  padding: 110px 6vw 80px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -365,11 +451,11 @@ button {
 
 .hero-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1360px;
   display: grid;
-  grid-template-columns: minmax(0, 580px) auto minmax(0, 440px);
+  grid-template-columns: minmax(0, 585px) auto minmax(0, 520px);
   justify-content: space-between;
-  gap: 32px;
+  gap: 28px;
   align-items: center;
 }
 
@@ -434,15 +520,16 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .glass-cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 26px;
+  gap: 10px;
+  padding: 12px 22px;
   border-radius: 9999px;
+  white-space: nowrap;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -503,82 +590,64 @@ button {
   border-color: rgba(0, 0, 0, 0.4);
 }
 
-/* Right Hero Column: Character Card with Bonten at Top Left */
+/* Right Hero Column: Character Menyatu dengan Background + Shadow Vignette Bawah (100-50-25-0%) */
 .hero-right {
   display: flex;
   justify-content: center;
+  align-items: center;
+  margin-top: -54px;
   perspective: 1200px;
 }
 
-.character-card {
-  width: 100%;
-  max-width: 440px;
-  border: 1.5px solid #dcdcdc;
-  border-radius: 46px;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
-  transform-style: preserve-3d;
-  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
-  cursor: pointer;
+.character-seamless-wrap {
   position: relative;
-  overflow: hidden;
-}
-
-/* Efek Kaca Mengkilap Sama Seperti Gambar Sertifikat */
-.character-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
   width: 100%;
-  height: 100%;
-  background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.65) 50%, transparent 85%);
-  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 15;
-  pointer-events: none;
-}
-
-.character-card:hover::before {
-  left: 120%;
-}
-
-.character-card:hover {
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.12);
-}
-
-/* Logo Bonten Menyatu dengan Background Karakter & Ukuran Lebih Besar */
-.character-bonten {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  width: 72px;
-  height: auto;
-  z-index: 10;
-  transform: translateZ(35px);
-  mix-blend-mode: multiply;
-  transition: transform 0.3s ease;
-}
-
-.character-img-wrap {
-  width: 100%;
+  max-width: 530px;
   display: flex;
   justify-content: center;
-  transform: translateZ(30px);
-  padding-top: 35px;
-  transition: transform 0.3s ease;
+  align-items: flex-end;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
 }
 
 .character-img {
   width: 100%;
   height: auto;
-  object-fit: cover;
   display: block;
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+}
+
+.character-vignette-bottom {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -2px;
+  height: 48%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(
+      to top,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 1) 10%,
+      rgba(255, 255, 255, 0.85) 22%,
+      rgba(255, 255, 255, 0.5) 42%,
+      rgba(255, 255, 255, 0.25) 65%,
+      rgba(255, 255, 255, 0.08) 84%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 95% 65% at 50% 100%,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.45) 48%,
+      rgba(255, 255, 255, 0) 85%
+    );
 }
 
 /* ==========================================================================
@@ -683,9 +752,8 @@ button {
   color: #000000;
 }
 
-/* 3D Tilt Container for Certificate Images */
+/* Certificate Cards Container (Tanpa Efek 3D Tilt, Efek Cahaya Tetap Aktif) */
 .cert-card-tilt {
-  perspective: 1200px;
   display: flex;
   justify-content: center;
 }
@@ -695,8 +763,7 @@ button {
   border-radius: 28px;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
-  transform-style: preserve-3d;
-  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  transition: box-shadow 0.4s ease;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(8px);
@@ -1281,41 +1348,6 @@ button {
   color: rgba(255, 255, 255, 0.45);
 }
 
-/* Footer Middle Navigation Vertikal (ABOUT - FRAMEWORK - LIBRARY) */
-.footer-middle {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.footer-nav {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.footer-nav-link {
-  font-family: var(--font-family);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: color 0.3s ease, transform 0.3s ease;
-  padding: 4px 0;
-}
-
-.footer-nav-link:hover {
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.footer-nav-sep {
-  color: rgba(255, 255, 255, 0.3);
-  font-size: 10px;
-}
-
 /* Footer Right */
 .footer-right {
   display: flex;
@@ -1402,9 +1434,20 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Adaptations
+   Responsive Adaptations (PC, Laptop, iPad, Handphone)
    ========================================================================== */
+@media (hover: none), (pointer: coarse) {
+  .framework-watermark {
+    color: rgba(255, 255, 255, 0.22);
+  }
+}
+
 @media (max-width: 1024px) {
+  .corner-vine {
+    width: clamp(88px, 11.5vw, 130px);
+    opacity: 0.65;
+    top: -10px;
+  }
   .hero-container {
     grid-template-columns: 1fr;
     text-align: center;
@@ -1422,6 +1465,12 @@ button {
   }
   .hero-cta-group {
     justify-content: center;
+  }
+  .hero-right {
+    margin-top: 0;
+  }
+  .character-seamless-wrap {
+    max-width: 450px;
   }
   .cert-row,
   .cert-row.reverse {
@@ -1442,6 +1491,9 @@ button {
     margin-left: auto;
     margin-right: auto;
   }
+  .ebooks-grid {
+    gap: 32px;
+  }
   .footer-container {
     flex-direction: column;
     gap: 36px;
@@ -1454,15 +1506,28 @@ button {
   .footer-socials {
     justify-content: center;
   }
-  .footer-middle {
-    order: 2;
-  }
-  .footer-right {
-    order: 3;
-  }
 }
 
 @media (max-width: 768px) {
+  .loader-meta-row {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .corner-vine {
+    width: clamp(54px, 14vw, 82px);
+    opacity: 0.58;
+    top: -8px;
+  }
+  .corner-vine-left {
+    left: -10px;
+  }
+  .corner-vine-right {
+    right: -10px;
+  }
+  .character-seamless-wrap {
+    width: 92%;
+    max-width: 400px;
+  }
   .navbar-capsule {
     gap: 16px;
     padding: 8px 24px;

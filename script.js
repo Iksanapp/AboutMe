@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rawText = el.textContent.trim();
     el.setAttribute('aria-label', rawText);
     const baseDelay = parseInt(el.dataset.splitDelay || '0', 10);
-    const stepDelay = parseInt(el.dataset.splitStep || '35', 10);
+    const stepDelay = parseInt(el.dataset.splitStep || '48', 10);
 
     el.innerHTML = '';
     const chars = Array.from(rawText);
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- B. Scramble Typography ---
+  // --- B. Scramble Typography (Smooth Pacing & Throttled Glyph Shuffle) ---
   const SCRAMBLE_UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const SCRAMBLE_MIXED = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 
@@ -112,17 +112,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const mode = el.dataset.scrambleMode === 'upper' ? SCRAMBLE_UPPER : SCRAMBLE_MIXED;
     const lines = el.querySelectorAll('.scramble-line');
-    const duration = 1250;
+    const duration = 2200; // Smoother & ~1s longer scramble reveal
+    const shuffleInterval = 52;
     const start = performance.now();
+    let lastShuffle = 0;
+
+    // Cache random characters per position so they update cleanly every ~52ms
+    const lineGlyphCache = Array.from(lines).map((lineEl) =>
+      Array.from(lineEl.dataset.targetText || '').map(() => mode[Math.floor(Math.random() * mode.length)])
+    );
 
     function frame(now) {
       const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
+      const rawProgress = Math.min(elapsed / duration, 1);
+      const progress = 1 - Math.pow(1 - rawProgress, 1.8);
+
+      const shouldShuffle = now - lastShuffle >= shuffleInterval;
+      if (shouldShuffle) lastShuffle = now;
 
       lines.forEach((lineEl, lineIdx) => {
         const target = lineEl.dataset.targetText || '';
         const chars = Array.from(target);
-        // Stagger reveal slightly per line
         const lineProgress = Math.max(0, Math.min(1, (progress - lineIdx * 0.08) / (1 - Math.min(0.4, (lines.length - 1) * 0.08))));
         const lockedCount = Math.floor(lineProgress * chars.length);
 
@@ -131,16 +141,19 @@ document.addEventListener('DOMContentLoaded', () => {
           const ch = chars[i];
           if (/[\s“”":.,\-&]/.test(ch)) {
             output += ch;
-          } else if (i < lockedCount || progress >= 1) {
+          } else if (i < lockedCount || rawProgress >= 1) {
             output += ch;
           } else {
-            output += mode[Math.floor(Math.random() * mode.length)];
+            if (shouldShuffle) {
+              lineGlyphCache[lineIdx][i] = mode[Math.floor(Math.random() * mode.length)];
+            }
+            output += lineGlyphCache[lineIdx][i];
           }
         }
         lineEl.textContent = output;
       });
 
-      if (progress < 1) {
+      if (rawProgress < 1) {
         el._scrambleRaf = requestAnimationFrame(frame);
       } else {
         lines.forEach((lineEl) => {
@@ -152,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el._scrambleRaf = requestAnimationFrame(frame);
   }
 
-  // --- C. TypeWriter Animation (Zero Layout Shift) ---
+  // --- C. TypeWriter Animation (Zero Layout Shift & Silky Character Fade) ---
   function prepareTypewriter(el) {
     if (!el || el.dataset.twPrepared) return;
     const fullText = el.textContent.replace(/\s+/g, ' ').trim();
@@ -166,7 +179,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const live = document.createElement('span');
     live.className = 'tw-live';
-    live.textContent = '';
+
+    const charSpans = [];
+    const chars = Array.from(fullText);
+    chars.forEach((ch) => {
+      const span = document.createElement('span');
+      span.className = 'tw-c';
+      span.textContent = ch;
+      live.appendChild(span);
+      charSpans.push(span);
+    });
+
+    const caret = document.createElement('span');
+    caret.className = 'tw-caret';
+    caret.style.display = 'none';
+    live.appendChild(caret);
+
+    el._twChars = charSpans;
+    el._twCaret = caret;
+    el._twLive = live;
 
     el.appendChild(ghost);
     el.appendChild(live);
@@ -177,33 +208,63 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!el) return;
     if (el._twRaf) cancelAnimationFrame(el._twRaf);
 
-    const live = el.querySelector('.tw-live');
-    const fullText = el.dataset.fullText || '';
-    if (!live) return;
+    const charSpans = el._twChars || [];
+    const caret = el._twCaret;
+    const live = el._twLive;
+    if (!live || !charSpans.length) return;
 
     if (!show) {
-      live.textContent = '';
-      live.classList.remove('typing');
+      charSpans.forEach((s) => s.classList.remove('on'));
+      if (caret) caret.style.display = 'none';
       return;
     }
 
-    const chars = Array.from(fullText);
-    const duration = Math.min(2300, Math.max(1200, chars.length * 10));
+    // Reset state before starting smooth typing
+    charSpans.forEach((s) => s.classList.remove('on'));
+
+    const totalChars = charSpans.length;
+    // Around +1.5s smoother & slower pacing (2.5s - 3.8s total)
+    const duration = Math.min(3800, Math.max(2500, totalChars * 14));
     const start = performance.now();
-    live.classList.add('typing');
+    let revealedCount = 0;
+
+    if (caret) {
+      caret.style.display = 'inline-block';
+      live.insertBefore(caret, charSpans[0]);
+    }
 
     function step(now) {
       const elapsed = now - start;
       const ratio = Math.min(elapsed / duration, 1);
-      const count = Math.floor(ratio * chars.length);
+      // Gentle ease-out curve so typing flows naturally without feeling rigid
+      const eased = 1 - Math.pow(1 - ratio, 1.35);
+      const targetCount = Math.floor(eased * totalChars);
 
-      live.textContent = chars.slice(0, count).join('');
+      while (revealedCount < targetCount) {
+        charSpans[revealedCount].classList.add('on');
+        revealedCount++;
+      }
+
+      if (caret) {
+        if (revealedCount < totalChars) {
+          live.insertBefore(caret, charSpans[revealedCount]);
+        } else {
+          live.appendChild(caret);
+        }
+      }
 
       if (ratio < 1) {
         el._twRaf = requestAnimationFrame(step);
       } else {
-        live.textContent = fullText;
-        live.classList.remove('typing');
+        while (revealedCount < totalChars) {
+          charSpans[revealedCount].classList.add('on');
+          revealedCount++;
+        }
+        if (caret) {
+          setTimeout(() => {
+            caret.style.display = 'none';
+          }, 450);
+        }
       }
     }
 
